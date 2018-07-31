@@ -3,8 +3,8 @@
 Revision : 1.6
 Date : 2018/7/30 22:1:32
 Description :
-- Update to version2.0
-- prevent device updates from changing config screen, if showing.
+- Update to version 2.0
+- Prevent device updates from changing config screen, if showing.
 - Minor language changes for bridge
 
 ----------------------------
