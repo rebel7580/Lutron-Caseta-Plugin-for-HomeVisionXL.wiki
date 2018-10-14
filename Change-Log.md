@@ -1,5 +1,21 @@
 <pre>
 ----------------------------
+Revision : 1.9
+Date : 2018/10/14 16:19:50
+Description :
+- Allow a netio "get" command to have status_type as an optional parameter.
+
+- Change netio to return any of state, status, image, slider, name, namestate, or namestatus.
+- Allow netioaction and serial commands to use "on 0-100" format.
+- Truncate level to INT on mqtt payload
+- Fix rightclick menu to use 0 for off and 100 for on to be compatible with new sendCmd.
+- Fix bug in sendCmd if in form "name state".
+- Fix bug if returned level from caseta is empty.
+
+-change sendCmd to support  "on percent".
+-clean up some whitespace
+
+----------------------------
 Revision : 1.6
 Date : 2018/7/30 22:1:32
 Description :
