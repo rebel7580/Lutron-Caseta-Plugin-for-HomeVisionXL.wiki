@@ -1,10 +1,11 @@
-<!-- $Revision: 1.1 $ -->
-<!-- $Date: 2018/07/11 18:30:16 $ -->
+<!-- $Revision: 1.2 $ -->
+<!-- $Date: 2018/10/14 20:06:19 $ -->
 <html>
 <body>
-    <b>This is Beta Software. Please report issues via the homevision users group</b>
+
 
 <h1>Lutron Caseta Plugin for HomeVisionXL</h1>
+<b>This is Beta Software. Please report issues via the homevision users group</b>
 <h2>Overview</h2>
 The Caseta Client plug-in provides a way to interface Lutron Caseta switches to HomeVision.
 <h3>Getting Started</h3>
@@ -34,6 +35,8 @@ The default is to have it in your plugin directory with the name CasetaConfigFil
 <br><br>
 The plug-in will read this file and pick up the switch names.
 <br><br>
+Note: If you subsequently add or remove any Caseta devices, you must generate a new integration report and create an up-to-date json file.
+You must restart the Caseta plug-in to read any changes to the json file for them to take effect.
 <li>
 Find the IP of the Lutron Smart Bridge Pro. It might make sense to lock this IP in (make it static) on your router so it doesn't change.
 <br><br>
@@ -143,7 +146,7 @@ Switch state can be retrieved with a payload of "?" or empty. E.g.,
 </pre>
 When a switch changes state, it will automatically report its state. E.g.,
 <pre>
-    stat/Dimmer1/POWER ON 50.00  Dimmer1 is on at 50%
+    stat/Dimmer1/POWER ON 50  Dimmer1 is on at 50%
     stat/Dimmer1/POWER OFF       Dimmer1 is off
 </pre>
 <h3>Serial Control</h3>
@@ -154,7 +157,7 @@ Caseta switches can be controlled within a schedule via serial commands which ta
 "caseta:" is whatever the "Serial string prefix" is defined as.
 ":' is whatever the "Serial string terminator character(s)" is defined as.
 <i>device name</i> can contain spaces and is <i>case-sensitive</i> when matching a <i>name</i> in the Caseta Configuration file.
-<i>command</i> can be "off", "on", or 0-100 and is <i>case-insensitive</i>.
+<i>command</i> can be "off", "on", "on 0-100" or 0-100 and is <i>case-insensitive</i>.
 A value of 0 is equivalent to "off"; 100 is equivalent to "on".
 <br>
 <br>
@@ -170,7 +173,7 @@ or equivalently,
 <h3>NetIO</h3>
 Caseta switches can be controlled via NetIO using a "netioaction" command in the NetIO application and take the form:
 <pre>
-    netioaction caseta {device name} {command}
+    netioaction caseta [device name] [command]
 </pre>
 
 "caseta" is whatever the "Netio string" is defined as.
@@ -186,14 +189,37 @@ the button's <i>sends</i> attribute would be set to:
 </pre>
 The state of the device can be retrieved by:
 <pre>
-    reads:  get caseta {device name}
+    reads:  get caseta {status_type} [device name]
 </pre>
-The <i>get</i> command will return the switch's state,
-which will be "OFF", "ON {level in %}", or an empty string if the current state is unknown.
+The <i>get</i> command will return data depending on <i>status_type</i>.
+<i>Status_type</i> can be one of the following: "state", "status", "slider", "name", "namestate", "namestatus", or "image".
+If <i>status_type</i> is not present, it defaults to "status".
+<i>Status_type</i> is case insensitive.
+<br>
+<br>
+<i>Status_type</i> determines the output format as follows (Similar to the X10 and Custom Light formats provided by the NetIO plug-in):
+<ul>
+<li>state
+- [Off | On]
+<li>status
+- [Off | On [level]%]
+<li>slider
+- [level]
+<li>name
+- [device name]
+<li>namestate
+- [device name]: [Off | On]
+<li>namestatus
+- [device name]: [Off | On [level]%]
+<li>image
+- [gray | green]
+</ul>
+
+An empty string is returned if the current state is unknown.
 <br>
 <h2>Responding to Switch State Changes</h2>
 The plug-in will update switch states in the Device Tab when switches change state.
-
+<br>
+<br>
 If MQTT is enabled, a "stat" message will be sent with the new state info.
 </html>
-
