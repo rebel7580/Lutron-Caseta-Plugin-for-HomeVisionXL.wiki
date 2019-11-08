@@ -1,5 +1,31 @@
 <pre>
 ----------------------------
+Revision : 1.21
+Date : 2019/11/8 17:54:59
+Description :
+- Make changes to connect/disconnect code to allow switch activity even if hv controller is not connected, and modify places where controller is accessed to test for connectivity first.
+- Change some debug lines to casetaLog lines to log more connection info.
+- Fix casetaLogs to be consistent
+- Move test for valid device ID.
+- Fix typo in title for config file select dialog
+- Fix MQTT name bug in processDevice
+- Reorder tabs
+- Fix tab and list column sizing
+- Make sure edit button is centered
+- Cemove some commented out lines, esp in config
+- Change Device button names to include device name
+- Widen device name column
+- getCasetaConfig: clear buttons for each device
+- Add ON right-click menu for "devices"
+- Disable inappropriate right-click menu entries for "devices"
+- Add in cfg_devicetype to disable not allowed items in config dialog
+- Add "Devices" from Caseta config to pick up pico button "on" presses for processing.
+- Do a better job of validating reads from Caseta hub for good ids and levels
+- Remove possible curly braces in names/topics with spaces in them.
+- sendData: add in recovery attempt if channel failure.
+- Allow setting of log file extension via Config screen
+
+----------------------------
 Revision : 1.9
 Date : 2018/10/14 16:19:50
 Description :
