@@ -1,15 +1,12 @@
-<!-- $Revision: 1.2 $ -->
-<!-- $Date: 2018/10/14 20:06:19 $ -->
+<!-- $Revision: 1.3 $ -->
+<!-- $Date: 2019/11/08 20:22:51 $ -->
 <html>
 <body>
-
-
 <h1>Lutron Caseta Plugin for HomeVisionXL</h1>
-<b>This is Beta Software. Please report issues via the homevision users group</b>
 <h2>Overview</h2>
 The Caseta Client plug-in provides a way to interface Lutron Caseta switches to HomeVision.
 <h3>Getting Started</h3>
-This plug-in only works with the Lutron Smart Bridge Pro, NOT the non-Pro version!
+<b>This plug-in only works with the Lutron Smart Bridge Pro, NOT the non-Pro version!</b>
 <br><br>
 Caseta switches are automatically configured in the plug-in using a file obtained from the Lutron application.
 <ol>
@@ -32,11 +29,11 @@ and then
 The integration report will be sent to your email address that you have registered via the application. 
 Copy the configuration and save it to a file on the computer running HomeVisionXL.
 The default is to have it in your plugin directory with the name CasetaConfigFile.json.
-<br><br>
 The plug-in will read this file and pick up the switch names.
 <br><br>
 Note: If you subsequently add or remove any Caseta devices, you must generate a new integration report and create an up-to-date json file.
 You must restart the Caseta plug-in to read any changes to the json file for them to take effect.
+<br><br>
 <li>
 Find the IP of the Lutron Smart Bridge Pro. It might make sense to lock this IP in (make it static) on your router so it doesn't change.
 <br><br>
@@ -67,13 +64,19 @@ If you want the Caseta switches to use MQTT, check "Enable MQTT".
 You must have the MQTT plug-in enabled.
 Switches will be subscribed using the MQTT plug-in's standard command/power topic using the switch's name as the sub-topic. E.g., 
 <pre>
-    cmnd/Dimmer1/POWER
+    cmnd/Dimmer 1/POWER
 </pre>
 <li>
 "Netio string", "Serial string prefix string", and "Serial string terminator character(s)" are set to reasonable defaults and probably don't need to be changed, except in the rare case that they conflict with other plug-ins.
 </ul>
-<h3>Device Tab</h3>
+<h3>Devices Tab</h3>
 This tab displays a list of devices from the Caseta Config file.
+Caseta switches are listed in the "Zone" dropdown section.
+The "Devices" dropdown section includes other Caseta devices,
+most notably the PICO remote.
+(The Caseta Config File contains a "device" representing the Smart Bridge itself,
+and has 100 buttons defined for it.
+This "device" is supressed, at least until there is a definite use for it.)
 <ul>
 <li>
 The name of the device for use by serial and NetIO commands is shown.
@@ -90,7 +93,7 @@ If no macro is assigned, a "-/-" will show.
 The <i>State</i> column will usually show "ON {level}" or "OFF", depending on the reported state of the device.
 When the state has not (yet) been reported, a "--" will show. 
 </ul>
-<h4>Editing Device Settings</h4>
+<h4>Editing Zone/Device Settings</h4>
 <ul>
 <li>
 Flag/Var, Macro and logging settings can be edited by clicking the "Edit" button.
@@ -121,6 +124,22 @@ Click "OK" to accept edits or "Cancel" to discard edits.
 <li>
 When "Done" is clicked, if there were changes, the client connection to the Lutron Smart Bridge Pro is restarted.
 </ul>
+Note 1: For PICO remotes, each remote has a further dropdown that shows the available buttons.
+PICO remotes send out a "pressed" signal when the button is depressed, and a "released" signal when the botton is released.
+In normal use, the "pressed" and "released" signals occur in pairs, so only the "pressed" signal will trigger an action in the plug-in.
+(I.e., the "released" signal is ignored.)
+Because of this, only an "ON" macro makes sense.
+All the rest are disabled.
+<br>
+Note 2: Names for Buttons on PICO remotes are in the form "{n} {b}", where {n} is the PICO remote name and {b} is the button name.
+<br>
+Note 3: If MQTT is enabled, an MQTT "stat/{name}/POWER ON" message is sent when the button is pressed.
+<br>
+Note 4: For the same reason as in Note 1,
+the right-click menu for Devices only has "On" enabled.
+If clicked, this will simulate a button press,
+which may result in the action of Note 3.
+
 <h2>Controlling Devices</h2>
 <h3>Device Display Area</h3>
 Right-clicking on a device line in the Device tab
@@ -132,22 +151,22 @@ The plug-in will accept levels with decimals; however, they will be truncated to
 <h3>MQTT Control</h3>
 When MQTT is enabled, switches can be controlled by issuing the appropriate MQTT topic. E.g.,
 <pre>
-    cmnd/Dimmer1/POWER on       Turns Dimmer1 on to 100%
-    cmnd/Dimmer1/POWER 50       Turns Dimmer1 on to 50%
-    cmnd/Dimmer1/POWER off      Turns Dimmer1 off
-    cmnd/Dimmer1/POWER 0        Turns Dimmer1 off
+    cmnd/Dimmer 1/POWER on       Turns Dimmer 1 on to 100%
+    cmnd/Dimmer 1/POWER 50       Turns Dimmer 1 on to 50%
+    cmnd/Dimmer 1/POWER off      Turns Dimmer 1 off
+    cmnd/Dimmer 1/POWER 0        Turns Dimmer 1 off
 </pre>
 The payload is case-insensitive.
 <br><br>
 Switch state can be retrieved with a payload of "?" or empty. E.g.,
 <pre>
-    cmnd/Dimmer1/POWER          Returns Dimmer1 state
-    cmnd/Dimmer1/POWER ?        Returns Dimmer1 state
+    cmnd/Dimmer 1/POWER          Returns Dimmer 1 state
+    cmnd/Dimmer 1/POWER ?        Returns Dimmer 1 state
 </pre>
 When a switch changes state, it will automatically report its state. E.g.,
 <pre>
-    stat/Dimmer1/POWER ON 50  Dimmer1 is on at 50%
-    stat/Dimmer1/POWER OFF       Dimmer1 is off
+    stat/Dimmer 1/POWER ON 50    Dimmer 1 is on at 50%
+    stat/Dimmer 1/POWER OFF      Dimmer 1 is off
 </pre>
 <h3>Serial Control</h3>
 Caseta switches can be controlled within a schedule via serial commands which take the form:
@@ -219,7 +238,10 @@ An empty string is returned if the current state is unknown.
 <br>
 <h2>Responding to Switch State Changes</h2>
 The plug-in will update switch states in the Device Tab when switches change state.
+If a Flag/Variable or Macro is defined, that object will be set accordingly.
 <br>
 <br>
 If MQTT is enabled, a "stat" message will be sent with the new state info.
+If the MQTT plug-in has such a "stat" message defined in its "Ext Devices" section,
+it will respond to the "stat" message and execute any actions that may be defined in that plug-in. 
 </html>
