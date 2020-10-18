@@ -1,5 +1,18 @@
 <pre>
 ----------------------------
+Revision : 1.25
+Date : 2020/10/18 0:39:7
+Description :
+- Add toggle as possible action
+- Fix bug with use of sendCmd in netioaction
+- Add mqttReady to resubscribe when mqtt is connected.
+- Change  mqttComm call to add callback (mqtt 1.75 or later)
+- Add casetaStatus callback for processing stat msgs.
+- Add call to  topicTemplate
+- Add network fail log recovery
+- Remove % from level in netio
+
+----------------------------
 Revision : 1.21
 Date : 2019/11/8 17:54:59
 Description :
