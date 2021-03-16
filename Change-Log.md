@@ -1,16 +1,25 @@
 <pre>
 ----------------------------
+Revision : 1.32
+Date : 2021/3/14 22:2:58
+
+Description :
+- Add model to allow choice for non-dimming devices vs lights.
+- Add Home Assistant Discovery in conjunction with the MQTT plug-in.
+- Fix whitespace.
+
+----------------------------
 Revision : 1.25
 Date : 2020/10/18 0:39:7
 Description :
-- Add toggle as possible action
+- Add toggle as possible action.
 - Fix bug with use of sendCmd in netioaction
 - Add mqttReady to resubscribe when mqtt is connected.
 - Change  mqttComm call to add callback (mqtt 1.75 or later)
 - Add casetaStatus callback for processing stat msgs.
-- Add call to  topicTemplate
-- Add network fail log recovery
-- Remove % from level in netio
+- Add call to  topicTemplate.
+- Add network fail log recovery.
+- Remove % from level in netio.
 
 ----------------------------
 Revision : 1.21
