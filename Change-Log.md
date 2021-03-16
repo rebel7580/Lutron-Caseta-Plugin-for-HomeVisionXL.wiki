@@ -1,6 +1,5 @@
-<pre>
-----------------------------
-Revision : 1.32
+
+## Revision : 1.32
 Date : 2021/3/14 22:2:58
 
 Description :
@@ -8,9 +7,9 @@ Description :
 - Add Home Assistant Discovery in conjunction with the MQTT plug-in.
 - Fix whitespace.
 
-----------------------------
-Revision : 1.25
+## Revision : 1.25
 Date : 2020/10/18 0:39:7
+
 Description :
 - Add toggle as possible action.
 - Fix bug with use of sendCmd in netioaction
@@ -21,9 +20,9 @@ Description :
 - Add network fail log recovery.
 - Remove % from level in netio.
 
-----------------------------
-Revision : 1.21
+## Revision : 1.21
 Date : 2019/11/8 17:54:59
+
 Description :
 - Make changes to connect/disconnect code to allow switch activity even if hv controller is not connected, and modify places where controller is accessed to test for connectivity first.
 - Change some debug lines to casetaLog lines to log more connection info.
@@ -47,9 +46,9 @@ Description :
 - sendData: add in recovery attempt if channel failure.
 - Allow setting of log file extension via Config screen
 
-----------------------------
-Revision : 1.9
+## Revision : 1.9
 Date : 2018/10/14 16:19:50
+
 Description :
 - Allow a netio "get" command to have status_type as an optional parameter.
 
@@ -63,32 +62,31 @@ Description :
 -change sendCmd to support  "on percent".
 -clean up some whitespace
 
-----------------------------
-Revision : 1.6
+## Revision : 1.6
 Date : 2018/7/30 22:1:32
+
 Description :
 - Update to version 2.0
 - Prevent device updates from changing config screen, if showing.
 - Minor language changes for bridge
 
-----------------------------
-Revision : 1.5
+## Revision : 1.5
 Date : 2018/7/26 21:7:35
+
 Description :
 - Add in flag, variable and macro setting/run capability
 - Fix some issues with mixed up receive data from hub
 - Move device related logging to device specific from general.
 - Don't start client connection to hub until connected to controller.
 
-----------------------------
-Revision : 1.4
+## Revision : 1.4
 Date : 2018/7/11 22:3:59
+
 Description :
 enhance logging
 
-----------------------------
-Revision : 1.3
+## Revision : 1.3
 Date : 2018/7/11 0:39:46
+
 Description :
 Initial version
-</pre>
