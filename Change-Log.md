@@ -1,3 +1,11 @@
+## Revision : 1.34
+Date : 2021/3/27 19:28:35
+
+Description :
+- Add "-nodevice" to haObjectDiscovery to supress adding entity to HA device.
+- Provide discoverable devices to MQTT via getDiscovDevices
+- Allow all versions of standard topic templates in Discovery.
+- Requires MQTT plug-in 1.100 or later.
 
 ## Revision : 1.32
 Date : 2021/3/14 22:2:58
