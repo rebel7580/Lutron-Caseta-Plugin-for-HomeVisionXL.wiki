@@ -1,3 +1,10 @@
+## Revision : 1.36
+Date : 2021/6/9 1:2:2
+
+Description :
+- Fix status handling in mqttReady
+- Move Caseta sendDiscovery from mqtt to here.
+
 ## Revision : 1.34
 Date : 2021/3/27 19:28:35
 
