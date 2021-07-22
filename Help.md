@@ -244,4 +244,7 @@ If a Flag/Variable or Macro is defined, that object will be set accordingly.
 If MQTT is enabled, a "stat" message will be sent with the new state info.
 If the MQTT plug-in has such a "stat" message defined in its "Ext Devices" section,
 it will respond to the "stat" message and execute any actions that may be defined in that plug-in. 
+<h2>MQTT Discovery for Home Assistant</h2>
+The Caseta plug-in supports switch and dimmer discovery for Home Assistant. For details, see the MQTT help at:
+<a href="../mqtt/HomeVision Discovery How-to.html">How to Use Home Assistant Auto Discovery</a><br>
 </html>
