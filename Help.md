@@ -2,6 +2,9 @@
 <!-- $Date: 2019/11/08 20:22:51 $ -->
 <html>
 <body>
+
+# **These pages have been superseded by [Caseta Documentation](https://rebel7580.github.io/Caseta/Caseta_index)**
+
 <h1>Lutron Caseta Plugin for HomeVisionXL</h1>
 <h2>Overview</h2>
 The Caseta Client plug-in provides a way to interface Lutron Caseta switches to HomeVision.
